@@ -11,5 +11,5 @@ Numbers indicate time (as measured by `time`) to write to an empty directory vs.
 
 We also measured the time to import the same day worth of data to AWSStore. Eep:
 
-* xml_importer: 35m32s
-* pitchmap/index: 10m48s
+* xml_importer: **35m32s**
+* pitchmap/index: **10m48s**
