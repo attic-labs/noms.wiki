@@ -93,23 +93,39 @@ No need to tag it. The syntax is unique
 
 The `Float32` value `42` is outputted as `Float32(42)`
 
+### Blobs
+
+Tagged by `Blob`.
+
+`Blob(TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvb)`
+
 ### NomsList
+
+Tagged by `List`.
 
 `List<Float32>([0, 1])`
 
 ### NomsSet
 
+Tagged by `Set`.
+
 `Set<String>({"a", "b"})`
 
 ### NomsMap
 
-`Set<Int32, String>({97: "a", 98: "b"})`
+Tagged by `Map`.
+
+`Map<Int32, String>({97: "a", 98: "b"})`
 
 ### Ref
+
+Tagged by `Ref`.
 
 `Ref<Int8>(sha1-3123419)`
 
 ### Struct
+
+Tagged by `Struct`.
 
 `Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})`
 
@@ -124,6 +140,8 @@ One thing to remember is that we are planning on removing packages so the type w
 hash (or inlined)
 
 ### Enum
+
+Tagged by `Enum`.
 
 `Enum<Handednes, sha1-4353489, 1>(left)`
 
