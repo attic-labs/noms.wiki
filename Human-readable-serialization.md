@@ -1,6 +1,5 @@
-
 The goal is to output something that is easier to read than JSON. Something along the lines of
-NomDL but for values.
+**NomDL** but **for values**.
 
 ## Requirements
 
