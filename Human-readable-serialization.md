@@ -53,12 +53,12 @@ TBD. Probably base64 encoded
 
 `sha1-12345`
 
+We'll probably have a flag to output full vs abbreviated hashes
+
 ### Struct
 
-`{` name `:` value (`,` name `:` value)* `}`
+StructName `{` name `:` value (`,` name `:` value)* `}`
 
-
-We'll probably have a flag to output full vs abbreviated hashes
 
 ### Enum
 
@@ -103,19 +103,19 @@ Tagged by `Blob`.
 
 Tagged by `List`.
 
-`List<Float32>([0, 1])`
+`List<Float32> [0, 1]`
 
 ### NomsSet
 
 Tagged by `Set`.
 
-`Set<String>({"a", "b"})`
+`Set<String> {"a", "b"}`
 
 ### NomsMap
 
 Tagged by `Map`.
 
-`Map<Int32, String>({97: "a", 98: "b"})`
+`Map<Int32, String> {97: "a", 98: "b"}`
 
 ### Ref
 
@@ -127,11 +127,11 @@ Tagged by `Ref`.
 
 Tagged by `Struct`.
 
-`Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})`
+`Struct<Person, sha1-534534, 0> {name: "John Smith", age: 45}`
 
 Right now we need the package ref and the ordinal. We could maybe allow:
 
-`Person<sha1-534534, 0>({name: "John Smith", age: 45})`
+`Person<sha1-534534, 0> {name: "John Smith", age: 45}`
 
 It requires some look ahead or restricting struct names to not be named same as one of the builtin
 types.
