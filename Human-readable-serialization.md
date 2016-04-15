@@ -19,6 +19,8 @@ We probably need a `--complete` flag to include the full hash, collection, blobs
 Background can be found in. https://github.com/attic-labs/noms/issues/1153. However, this uses
 JSON which is not what we want.
 
+The encoding of this is always UTF-8.
+
 ## Rules
 
 ### Numbers
