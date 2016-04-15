@@ -143,11 +143,11 @@ hash (or inlined)
 
 Tagged by `Enum`.
 
-`Enum<Handednes, sha1-4353489, 1>(left)`
+`Enum<Handedness, sha1-4353489, 1>(left)`
 
 Same thing here as with structs. We could allow:
 
-`Handednes<sha1-4353489, 1>(left)`
+`Handedness<sha1-4353489, 1>(left)`
 
 One thing to remember is that we are planning on removing packages so the type will only be a single
 hash (or inlined)
