@@ -37,7 +37,9 @@ Strings are double quoted and `"` and `\n` are escaped. TBD what else is escaped
 
 ### Blobs
 
-TBD. Probably base64 encoded
+base64 encoded
+
+The main issue is how to represent an empty blob?
 
 ### NomsList
 
