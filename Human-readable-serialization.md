@@ -4,13 +4,13 @@ The goal is to output something that is easier to read than JSON. Something alon
 ## Requirements
 
 - Machine readable
-  - This implies that nothing can be ambiguous. We can solve this by knowing the type
+  - This implies that nothing can be ambiguous. We can solve this by knowing the type.
 - Human readable
-  - No numeric enum values
-  - No extra quotes
+  - No numeric enum values.
+  - No extra quotes.
   - No extra `[]`. We can define our own syntax for set and map.
-  - Optionally hide type
-  - Short hashes
+  - Optionally hide type.
+  - ~~Short hashes~~
   - Indent output
   - Partial lists/strings/blobs/collections. When a list gets too large we could write `...`.
 
@@ -57,7 +57,7 @@ The main issue is how to represent an empty blob?
 
 `sha1-12345`
 
-We'll probably have a flag to output full vs abbreviated hashes
+~~We'll probably have a flag to output full vs abbreviated hashes~~
 
 ### Struct
 
@@ -70,28 +70,46 @@ The name of the selected value, not the number.
 
 ### Type
 
-TBD
+All but Enum and Struct are just using the tag... `Uint8`, `List<String>` etc.
+
+Enums and structs uses the NomDL for types syntax.
+
+```
+enum Color {
+  red
+  green
+  blue
+}
+struct Color {
+  red: Uint8
+  green: Uint8
+  blue: Uint8
+  opacity: optional Float64
+}
+```
 
 ### Package
 
-TBD
+Not implemented. Packages are going away
 
 ### Unresolved
 
-TBD
+We resolve these to enums or structs.
+Unresolved will also go away.
 
 ### Value
 
-See untyped values below
+Not valid. A concrete value cannot have the type Value.
+
 
 ## Tagged Values
 
-When the type is not known from the context we need to tag the `Value`. This is generally done as
+When the type is not known from the context we need to tag the `Value`. This is done as
 `T(V)`.
 
 ### Strings, Booleans
 
-No need to tag it. The syntax is unique
+No need to tag it. The syntax is unique.
 
 ### Numbers
 
@@ -107,19 +125,21 @@ Tagged by `Blob`.
 
 Tagged by `List`.
 
-`List<Float32> [0, 1]`
+`List<Float32>([0, 1])`
+
+One option would be to omit the parens here but I left them for consistency.
 
 ### NomsSet
 
 Tagged by `Set`.
 
-`Set<String> {"a", "b"}`
+`Set<String>({"a", "b"})`
 
 ### NomsMap
 
 Tagged by `Map`.
 
-`Map<Int32, String> {97: "a", 98: "b"}`
+`Map<Int32, String>({97: "a", 98: "b"})`
 
 ### Ref
 
@@ -131,14 +151,7 @@ Tagged by `Ref`.
 
 Tagged by `Struct`.
 
-`Struct<Person, sha1-534534, 0> {name: "John Smith", age: 45}`
-
-Right now we need the package ref and the ordinal. We could maybe allow:
-
-`Person<sha1-534534, 0> {name: "John Smith", age: 45}`
-
-It requires some look ahead or restricting struct names to not be named same as one of the builtin
-types.
+`Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})`
 
 One thing to remember is that we are planning on removing packages so the type will only be a single
 hash (or inlined)
@@ -149,21 +162,20 @@ Tagged by `Enum`.
 
 `Enum<Handedness, sha1-4353489, 1>(left)`
 
-Same thing here as with structs. We could allow:
-
-`Handedness<sha1-4353489, 1>(left)`
-
 One thing to remember is that we are planning on removing packages so the type will only be a single
 hash (or inlined)
 
 ### Type
 
-TBD
+Tagged by `Type`
+
+`Type(Uint8)`
+`Type(enum Color {red green blue})
 
 ### Package
 
-TBD
+Not implemented. Packages are going away
 
 ### Unresolved
 
-TBD
+These are resolved to enums or structs.
