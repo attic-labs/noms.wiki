@@ -9,12 +9,12 @@ The goal is to output something that is easier to read than JSON. Something alon
   - No numeric enum values.
   - No extra quotes.
   - No extra `[]`. We can define our own syntax for set and map.
-  - Optionally hide type.
+  - ~~Optionally hide type~~
   - ~~Short hashes~~
   - Indent output
-  - Partial lists/strings/blobs/collections. When a list gets too large we could write `...`.
+  - ~~Partial lists/strings/blobs/collections. When a list gets too large we could write `...`~~
 
-We probably need a `--complete` flag to include the full hash, collection, blobs for dumping data.
+We probably need a `--depth` flag to follow refs.
 
 Background can be found in. https://github.com/attic-labs/noms/issues/1153. However, this uses
 JSON which is not what we want.
@@ -75,18 +75,12 @@ All but Enum and Struct are just using the tag... `Uint8`, `List<String>` etc.
 Enums and structs uses the NomDL for types syntax.
 
 ```
-enum Color {
-  red
-  green
-  blue
-}
-struct Color {
-  red: Uint8
-  green: Uint8
-  blue: Uint8
-  opacity: optional Float64
+enum Color {red green blue}
+struct Color {red: Uint8 green: Uint8 blue: Uint8 opacity: optional Float64
 }
 ```
+
+TODO: The lack of commas here makes the syntax inconsistent.
 
 ### Package
 
@@ -119,13 +113,17 @@ The `Float32` value `42` is outputted as `Float32(42)`
 
 Tagged by `Blob`.
 
-`Blob(TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvb)`
+```
+Blob(TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvb)
+```
 
 ### NomsList
 
 Tagged by `List`.
 
-`List<Float32>([0, 1])`
+```
+List<Float32>([0, 1])
+```
 
 One option would be to omit the parens here but I left them for consistency.
 
@@ -133,25 +131,33 @@ One option would be to omit the parens here but I left them for consistency.
 
 Tagged by `Set`.
 
-`Set<String>({"a", "b"})`
+```
+Set<String>({"a", "b"})
+```
 
 ### NomsMap
 
 Tagged by `Map`.
 
-`Map<Int32, String>({97: "a", 98: "b"})`
+```
+Map<Int32, String>({97: "a", 98: "b"})
+```
 
 ### Ref
 
 Tagged by `Ref`.
 
-`Ref<Int8>(sha1-3123419)`
+```
+Ref<Int8>(sha1-3123419)
+```
 
 ### Struct
 
 Tagged by `Struct`.
 
-`Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})`
+```
+Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})
+```
 
 One thing to remember is that we are planning on removing packages so the type will only be a single
 hash (or inlined)
@@ -160,7 +166,9 @@ hash (or inlined)
 
 Tagged by `Enum`.
 
-`Enum<Handedness, sha1-4353489, 1>(left)`
+```
+Enum<Handedness, sha1-4353489, 1>(left)
+```
 
 One thing to remember is that we are planning on removing packages so the type will only be a single
 hash (or inlined)
@@ -169,8 +177,10 @@ hash (or inlined)
 
 Tagged by `Type`
 
-`Type(Uint8)`
-`Type(enum Color {red green blue})
+```
+Type(Uint8)
+Type(enum Color {red green blue})
+```
 
 ### Package
 
