@@ -1,7 +1,6 @@
-Dynamic typing requires that every value in dataset can have a distinct type. In effect, every collection will become as collections of `Value` are now, in the sense each individual element is tagged with its type typed, but the collection type will be the union type of the distinct set of element types. IOW
+Dynamic typing requires that every value in dataset can have a distinct type. In effect, every collection will become as collections of `Value` are now, in the sense each individual element is tagged with its type, but the collection type will be the union of the distinct set of element types. IOW
 
-`List<Value> = [3, "foo", true]` =>
-`List<number | string | boolean> = [3, "foo", true]`
+`List<Value> = [3, "foo", true]` will become `List<number | string | boolean> = [3, "foo", true]`
 
 The general plan for this is that all values (recursively) are serialized as `[Type Serialization][Value Serialization]`.
 
