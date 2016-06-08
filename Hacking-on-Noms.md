@@ -2,7 +2,9 @@ Random notes about working on noms:
 
 ## Filtering out vendor package form go commands
 
+```
 go test  `go list ./... | grep -v vendor`
+```
 
 ## Recommended Chrome extensions
 
