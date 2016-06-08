@@ -43,15 +43,15 @@ The main issue is how to represent an empty blob?
 
 ### NomsList
 
-`[` value (`,` value)* `]`
+`[` value (`,` value)* `,`? `]`
 
 ### NomsSet
 
-`{` value (`,` value)* `}`
+`{` value (`,` value)* `,`? `}`
 
 ### NomsMap
 
-`{` value `:` value (`,` value `:` value)* `}`
+`{` value `:` value (`,` value `:` value)* `,`? `}`
 
 ### Ref
 
@@ -61,36 +61,20 @@ The main issue is how to represent an empty blob?
 
 ### Struct
 
-StructName `{` name `:` value (`,` name `:` value)* `}`
-
-
-### Enum
-
-The name of the selected value, not the number.
+StructName `{` name `:` value (`,` name `:` value)* `,`? `}`
 
 ### Type
 
-All but Enum and Struct are just using the tag... `Uint8`, `List<String>` etc.
-
-Enums and structs uses the NomDL for types syntax.
+All but Struct are just using the tag... `Number`, `List<String>` etc.
 
 ```
-enum Color {red green blue}
-struct Color {red: Uint8 green: Uint8 blue: Uint8 opacity: optional Float64
+struct Color {
+  red: Number,
+  green: Number,
+  blue: Number,
+  opacity: Number,
 }
 ```
-
-TODO: The lack of commas here makes the syntax inconsistent.
-
-### Package
-
-Not implemented. Packages are going away
-
-### Unresolved
-
-We resolve these to enums or structs.
-Unresolved will also go away.
-
 ### Value
 
 Not valid. A concrete value cannot have the type Value.
@@ -101,13 +85,9 @@ Not valid. A concrete value cannot have the type Value.
 When the type is not known from the context we need to tag the `Value`. This is done as
 `T(V)`.
 
-### Strings, Booleans
+### Strings, Booleans, Numbers
 
 No need to tag it. The syntax is unique.
-
-### Numbers
-
-The `Float32` value `42` is outputted as `Float32(42)`
 
 ### Blobs
 
@@ -122,7 +102,7 @@ Blob(TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvb)
 Tagged by `List`.
 
 ```
-List<Float32>([0, 1])
+List<Number>([0, 1])
 ```
 
 One option would be to omit the parens here but I left them for consistency.
@@ -140,7 +120,7 @@ Set<String>({"a", "b"})
 Tagged by `Map`.
 
 ```
-Map<Int32, String>({97: "a", 98: "b"})
+Map<Number, String>({97: "a", 98: "b"})
 ```
 
 ### Ref
@@ -148,7 +128,7 @@ Map<Int32, String>({97: "a", 98: "b"})
 Tagged by `Ref`.
 
 ```
-Ref<Int8>(sha1-3123419)
+Ref<Number>(sha1-3123419)
 ```
 
 ### Struct
@@ -156,36 +136,20 @@ Ref<Int8>(sha1-3123419)
 Tagged by `Struct`.
 
 ```
-Struct<Person, sha1-534534, 0>({name: "John Smith", age: 45})
+struct Person {
+  name: String,
+  age: Number,
+}({
+  name: "John Smith",
+  age: 45,
+})
 ```
-
-One thing to remember is that we are planning on removing packages so the type will only be a single
-hash (or inlined)
-
-### Enum
-
-Tagged by `Enum`.
-
-```
-Enum<Handedness, sha1-4353489, 1>(left)
-```
-
-One thing to remember is that we are planning on removing packages so the type will only be a single
-hash (or inlined)
 
 ### Type
 
 Tagged by `Type`
 
 ```
-Type(Uint8)
-Type(enum Color {red green blue})
+Type(Number)
+Type(List<Bool>>)
 ```
-
-### Package
-
-Not implemented. Packages are going away
-
-### Unresolved
-
-These are resolved to enums or structs.
