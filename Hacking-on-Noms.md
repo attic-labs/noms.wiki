@@ -1,6 +1,6 @@
 Random notes about working on noms:
 
-## Filtering out vendor package form go commands
+## Filtering out vendor package from go commands
 
 ```
 go test  `go list ./... | grep -v vendor`
