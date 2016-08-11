@@ -18,3 +18,4 @@ go test  `go list ./... | grep -v vendor`
 
 * JS follows the [Airbnb Style Guide](https://github.com/airbnb/javascript)
 * Go uses gofmt, advisable to hook into your editor
+* Tag PRs with either "toward: #<bug>" or "fixes: #<bug>" to help establish context for why a change is happening
