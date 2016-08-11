@@ -13,3 +13,8 @@ go test  `go list ./... | grep -v vendor`
 ## Languages
 
 * No shell scripts, please only use Python, JS, or Go.
+
+## Style
+
+* JS follows the [Airbnb Style Guide](https://github.com/airbnb/javascript)
+* Go uses gofmt, advisable to hook into your editor
