@@ -1,5 +1,7 @@
 # Chunking lists
 
+**Warning: This is out of date**
+
 ## Goals
 
 - Chunk large lists into smaller lists that can be shared between/after minor
